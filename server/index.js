@@ -7,7 +7,26 @@ app.use(cors());
 app.use(express.json());
 
 let todos = [];
+app.put("/todos/:id", (req, res) => {
 
+  const id = parseInt(req.params.id);
+
+  todos = todos.map(todo => {
+
+    if (todo.id === id) {
+      return {
+        ...todo,
+        text: req.body.text
+      };
+    }
+
+    return todo;
+  });
+
+  res.json({
+    message: "Todo updated"
+  });
+});
 app.get("/todos", (req, res) => {
   res.json(todos);
 });
